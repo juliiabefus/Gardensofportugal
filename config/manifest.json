@@ -1,0 +1,12 @@
+{
+  "site": "Gardens of Portugal",
+  "site_url": "https://gardensofportugal.wordpress.com",
+  "batch": "initial-five",
+  "images": [
+    {"media_id":1161,"title":"Duck houses — Valley of the Lakes, Pena Park","source_url":"https://gardensofportugal.wordpress.com/wp-content/uploads/2026/12/pena-park-duck-houses-kent-wang.jpg","expected_bytes":40064799,"expected_width":7898,"expected_height":5265},
+    {"media_id":983,"title":"Garden of Palácio dos Marqueses de Fronteira","source_url":"https://gardensofportugal.wordpress.com/wp-content/uploads/2026/12/fronteira-palace-garden-kent-wang.jpg","expected_bytes":39101418,"expected_width":8064,"expected_height":6048},
+    {"media_id":1058,"title":"Quercus suber in Portugal","source_url":"https://gardensofportugal.wordpress.com/wp-content/uploads/2026/12/cork-oak-quercus-suber-portugal-cc-by-4.0.jpg","expected_bytes":37661274,"expected_width":4800,"expected_height":7168},
+    {"media_id":355,"title":"Sea daffodil at Sagres, Portugal","source_url":"https://gardensofportugal.wordpress.com/wp-content/uploads/2026/12/flowering_pancratium_among_rocks_at_sagres_-_portugal_-_2015-08-03.jpg","expected_bytes":31685800,"expected_width":7360,"expected_height":4912},
+    {"media_id":1159,"title":"Parque da Pena — park landscape","source_url":"https://gardensofportugal.wordpress.com/wp-content/uploads/2026/12/pena-park-landscape-jakub-halun.jpg","expected_bytes":31568758,"expected_width":6065,"expected_height":4016}
+  ]
+}
