@@ -1,0 +1,59 @@
+name: Prepare WebP copies (first five photos)
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: WebP quality (1–100)
+        required: true
+        default: "83"
+        type: string
+      max_edge:
+        description: Maximum image edge in pixels
+        required: true
+        default: "2560"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: gardens-of-portugal-webp-preparation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependency
+        run: python -m pip install --upgrade pip -r requirements.txt
+      - name: Validate settings
+        env:
+          QUALITY: ${{ inputs.quality }}
+          MAX_EDGE: ${{ inputs.max_edge }}
+        run: |
+          python - <<'PY'
+          import os
+          quality, edge = int(os.environ["QUALITY"]), int(os.environ["MAX_EDGE"])
+          if not 1 <= quality <= 100:
+              raise SystemExit("quality must be between 1 and 100")
+          if not 512 <= edge <= 6000:
+              raise SystemExit("max_edge must be between 512 and 6000")
+          PY
+      - name: Prepare and verify WebP files
+        env:
+          WEBP_QUALITY: ${{ inputs.quality }}
+          WEBP_MAX_EDGE: ${{ inputs.max_edge }}
+        run: python scripts/prepare_webp.py
+      - name: Upload originals, WebP copies and reports as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gardens-of-portugal-webp-first-five
+          path: output/
+          if-no-files-found: warn
+          retention-days: 14
