@@ -13,7 +13,7 @@ on:
         default: "2560"
         type: string
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: gardens-of-portugal-webp-preparation
   cancel-in-progress: false
@@ -49,6 +49,29 @@ jobs:
           WEBP_QUALITY: ${{ inputs.quality }}
           WEBP_MAX_EDGE: ${{ inputs.max_edge }}
         run: python scripts/prepare_webp.py
+      - name: Publish only verified WebP copies to public transfer folder
+        run: |
+          set -euo pipefail
+          test -s output/report.csv
+          python - <<'PY'
+          import csv, sys
+          with open("output/report.csv", newline="", encoding="utf-8") as f:
+              rows = list(csv.DictReader(f))
+          if len(rows) != 5 or any(row.get("status") != "READY_FOR_VISUAL_REVIEW" for row in rows):
+              raise SystemExit("Not all five images passed technical validation; refusing to publish.")
+          PY
+          mkdir -p public-webp
+          cp output/webp/*.webp public-webp/
+          test "$(find public-webp -maxdepth 1 -name '*.webp' | wc -l)" -eq 5
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public-webp/*.webp
+          if git diff --cached --quiet; then
+            echo "No WebP changes to publish."
+          else
+            git commit -m "Add verified WebP transfer copies for first five photos"
+            git push
+          fi
       - name: Upload originals, WebP copies and reports as artifact
         if: always()
         uses: actions/upload-artifact@v4
